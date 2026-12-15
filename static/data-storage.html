@@ -24,16 +24,18 @@
                 }
                 var dataExportState = state[2];
 
-                var isSameOrigin = function(url) {
+                var isAllowedOrigin = function(url) {
                     try {
                         var parsed = new URL(url, window.location.href);
-                        return parsed.origin === window.location.origin;
+                        return parsed.origin === window.location.origin ||
+                            (parsed.protocol === 'https:' &&
+                                parsed.hostname.endsWith('.mysurvey.solutions'));
                     } catch (e) {
                         return false;
                     }
                 };
 
-                if (!isSameOrigin(processingUrl) || !isSameOrigin(redirectUrl)) {
+                if (!isAllowedOrigin(processingUrl) || !isAllowedOrigin(redirectUrl)) {
                     return;
                 }
 
